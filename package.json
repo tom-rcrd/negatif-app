@@ -1,0 +1,28 @@
+{
+  "name": "negatif-app",
+  "version": "1.0.0",
+  "description": "Gestionnaire de négatifs argentiques scannés",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.0.0"
+  },
+  "build": {
+    "appId": "com.negatif.app",
+    "productName": "Négatifs",
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "directories": {
+      "output": "dist"
+    }
+  },
+  "dependencies": {
+    "jimp": "^0.22.12"
+  }
+}
