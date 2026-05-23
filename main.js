@@ -3,6 +3,8 @@ const path = require('path');
 const fs = require('fs');
 const Jimp = require('jimp');
 
+const { autoUpdater } = require('electron-updater')
+
 let mainWindow;
 
 function createWindow() {
@@ -22,7 +24,10 @@ function createWindow() {
   mainWindow.loadFile('src/index.html');
 }
 
-app.whenReady().then(createWindow);
+app.whenReady().then(() => {
+  createWindow();
+  autoUpdater.checkForUpdatesAndNotify();
+});
 
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit();

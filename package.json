@@ -5,14 +5,20 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "build": "electron-builder --win --x64"
+    "build": "electron-builder --win --x64",
+    "release": "electron-builder --win --x64 --publish always"
   },
   "devDependencies": {
     "electron": "^28.0.0",
-    "electron-builder": "^24.0.0"
+    "electron-builder": "^24.13.3"
   },
   "build": {
-    "appId": "com.negatif.app",
+    "appId": "com.tomrcrd.negatif",
+      "publish": {
+    "provider": "github",
+    "owner": "tom-rcrd",
+    "repo": "negatif-app"
+  },
     "productName": "Négatifs",
     "win": {
       "target": "nsis",
@@ -23,6 +29,7 @@
     }
   },
   "dependencies": {
+    "electron-updater": "^6.8.3",
     "jimp": "^0.22.12"
   }
 }
